@@ -11,7 +11,7 @@
 //   sends the update request that the app kept on this device, then shows
 //   what it did (worker/asks.js has the full sequence).
 
-const VERSION = "20261227T0444";
+const VERSION = "20261227T1652";
 const CACHE = `switchboard-${VERSION}`;
 const SHELL = [
   "/", "/manifest.webmanifest", "/css/app.css",

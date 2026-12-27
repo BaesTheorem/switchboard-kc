@@ -5,7 +5,7 @@ reports, city meetings and city services added. It is a web app (`web/`)
 that installs from the browser on any phone, with no app store. It uses the
 same backend as the city's official myKCMO app, and stock Material Design 3.
 
-The owner's server is at **https://switchboard.commonlot.io**. Anyone can
+The owner's server is at **https://switchboard.becomingstronger.io**. Anyone can
 open it.
 
 > **Unofficial.** This app is not made, approved, or supported by the City of

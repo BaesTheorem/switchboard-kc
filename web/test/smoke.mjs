@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const web = join(dirname(fileURLToPath(import.meta.url)), "..");
 const env = Object.fromEntries(readFileSync(join(web, ".env"), "utf8").split("\n").filter((l) => l.includes("=")).map((l) => l.split(/=(.*)/s).slice(0, 2)));
-const base = process.argv[2] || env.URL || "https://switchboard.commonlot.io";
+const base = process.argv[2] || env.URL || "https://switchboard.becomingstronger.io";
 const device = /^[0-9a-f]{16}$/.test(env.SMOKE_DEVICE || "") ? env.SMOKE_DEVICE : "0123456789abcdef";
 const owner = { "x-admin-token": env.ADMIN_TOKEN, "content-type": "application/json" };
 

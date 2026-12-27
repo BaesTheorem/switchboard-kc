@@ -17,8 +17,12 @@ keeps. `../README.md` describes what the app does.
   <img src="docs/screenshots/city-light.png" width="180" alt="City tab">
 </p>
 
-The owner's server is at **https://switchboard.commonlot.io**, on the domain of
-[Common Lot](https://github.com/BaesTheorem/common-lot). Anyone can open it.
+The owner's server is at **https://switchboard.becomingstronger.io**. Anyone can
+open it. Until December 2026 it was at `switchboard.commonlot.io`. That address still
+gives out the app, because a Home Screen app and its alerts cannot move to
+another address. A browser tab there moves to the new address and takes its
+reports id and settings with it (`public/js/move.js`). Do not remove the old
+address from `wrangler.jsonc`.
 
 ## How it works
 

@@ -36,7 +36,7 @@
   "vars": {
     "APP_NAME": "Switchboard KC",
     // When set, pages on any other address redirect here (worker/index.js).
-    "CANONICAL_HOST": "switchboard.commonlot.io",
+    "CANONICAL_HOST": "switchboard.becomingstronger.io",
     // Earlier addresses that still give out the app: Home Screen apps and
     // alerts stay there, and browser tabs move with their data (public/js/move.js).
     "KEEP_HOSTS": "switchboard.commonlot.io",
