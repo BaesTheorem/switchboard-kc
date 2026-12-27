@@ -68,7 +68,7 @@ const NEEDS = [
   { kind: "benefits", title: "SNAP, Medicaid, housing help", sub: "Benefits offices, rent and eviction help", icon: "home_work" },
 ];
 
-const RANKING = "https://becomingstronger.github.io/kc-cause-prioritization.html";
+const RANKING = "https://becomingstronger.io/kc-cause-prioritization.html";
 
 /**
  * In-app links carry `data-go` with their route. A plain click goes through
