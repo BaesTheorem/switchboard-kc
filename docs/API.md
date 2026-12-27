@@ -775,6 +775,10 @@ Response [probe, 2026-11-12]:
    "timestamp":1794340847,"is_read":0}]}
 ```
 
+With no notices the city sends an error, not an empty list [probe, 2026-12-27]:
+`{"response_code":1,"response_status":"error","response_message":"Notifications not found."}`.
+A `timestamp` in the future and an unknown `city_id` get the same answer.
+
 - The list is the same for each device: an id that the city never saw got the same one
   notice [probe]. No `register_device` call is necessary.
 - `description` is HTML. The app shows it in a WebView and opens each link outside the app

@@ -67,6 +67,17 @@ export function cleanNotices(rows, now = Date.now(), days = 30) {
     .sort((a, b) => b.at - a.at).slice(0, 20);
 }
 
+/**
+ * The rows in the city's answer. With no notices the city sends an error,
+ * "Notifications not found." (a request for notices after a future date gets
+ * the same answer), so that one is an empty list. Each other error is thrown.
+ */
+export function noticeRows(o) {
+  if (String(o?.response_code) === "0") return o.response_data;
+  if (/^notifications? not found\.?$/i.test(String(o?.response_message || "").trim())) return [];
+  throw new HttpError(502, "city_error", String(o?.response_message || o?.response_status || "The city did not send its notices."));
+}
+
 let memo = { at: 0, notices: null };
 
 /** GET /api/notices. One city call in ten minutes for each isolate. A city error gives the last good list when there is one. */
@@ -77,8 +88,7 @@ export async function notices(env) {
   const uid = randomHex(8);
   try {
     const o = await civicJSON(env, uid, "notification_history", { city_id: cfg.city_id, device_id: uid, api_version: API_VERSION, timestamp: "0" });
-    if (String(o.response_code) !== "0") throw new HttpError(502, "city_error", String(o.response_message || o.response_status || "The city did not send its notices."));
-    memo = { at: Date.now(), notices: cleanNotices(o.response_data) };
+    memo = { at: Date.now(), notices: cleanNotices(noticeRows(o)) };
   } catch (e) {
     if (!memo.notices) throw e;
   }

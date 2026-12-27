@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cleanNotice, cleanNotices, decode } from "../../worker/notices.js";
+import { cleanNotice, cleanNotices, decode, noticeRows } from "../../worker/notices.js";
 
 const LIVE = { id: "18566", title: "Veteran's Day Holiday Trash & Recycling Collection Delay",
   description: "<p>In observance of the Veteran&#39;s Day Holiday on Wednesday, November 11th, Trash &amp; Recycling Collection will be on a one-day delay the rest of the week. For more information, please visit <a href=\"http://www.kcmo.gov/trash\" target=\"_blank\" rel=\"noopener noreferrer\">HERE</a></p>",
@@ -50,4 +50,12 @@ test("the list: the past 30 days, newest first, and no row without an id or a ti
   assert.deepEqual(cleanNotices(rows, now).map((n) => n.id), ["2", "3"]);
   assert.deepEqual(cleanNotices(null, now), []);
   assert.deepEqual(cleanNotices("<html>", now), []);
+});
+
+test("the city's error for an empty list is an empty list, and each other error stays an error", () => {
+  assert.deepEqual(noticeRows({ response_code: 1, response_status: "error", response_message: "Notifications not found.", timestamp: "1798412429" }), []);
+  assert.deepEqual(noticeRows({ response_code: 0, response_data: [LIVE] }), [LIVE]);
+  for (const o of [{ response_code: 1, response_message: "Invalid API Signature" }, { response_code: 1, response_message: "City not found." }, { response_code: 1 }, {}, null]) {
+    assert.throws(() => noticeRows(o), (e) => e.status === 502);
+  }
 });
