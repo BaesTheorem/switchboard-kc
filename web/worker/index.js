@@ -223,6 +223,7 @@ async function config(req, env) {
     turnstile: env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY : null,
     submitDaily: Number(env.SUBMIT_DAILY || 10),
     city: cfg?.city_id || KANSAS_CITY,
+    home: env.CANONICAL_HOST || null,   // a page at an earlier address moves there by itself (public/js/move.js)
   });
 }
 
@@ -304,9 +305,14 @@ export default {
     const url = new URL(req.url);
     // Pages on any other address (workers.dev) move to the app's own address.
     // The API and the calendar feeds stay on both, for apps and calendars set up before the move.
+    // An address in KEEP_HOSTS gives out the app: the reports id is in the
+    // browser's storage for that address, so the page itself moves with it
+    // (public/js/move.js). The redirect is a 302, because a browser keeps a
+    // 301 and would then go back and forth after the next move.
     const home = env.CANONICAL_HOST;
-    if (home && url.hostname !== home && !url.pathname.startsWith("/api/") && !url.pathname.startsWith("/cal/")) {
-      return Response.redirect(`https://${home}${url.pathname}${url.search}`, 301);
+    const kept = (env.KEEP_HOSTS || "").split(",").map((h) => h.trim()).includes(url.hostname);
+    if (home && url.hostname !== home && !kept && !url.pathname.startsWith("/api/") && !url.pathname.startsWith("/cal/")) {
+      return Response.redirect(`https://${home}${url.pathname}${url.search}`, 302);
     }
     // Calendar apps read the meeting feeds with no token, as on Common Lot.
     if (url.pathname.startsWith("/cal/")) {

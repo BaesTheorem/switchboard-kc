@@ -5,8 +5,9 @@
 
 import { html, icon } from "../lib/html.js";
 import { local } from "../lib/store.js";
+import { EARLIER } from "../move.js";
 import { passkeysSupported, restoreFromPasskey, saveToPasskey, savedToPasskey } from "../passkey.js";
-import { deviceId, loadMyReports, useDeviceId } from "../state.js";
+import { deviceId, loadMyReports, S, useDeviceId } from "../state.js";
 import { snack } from "../ui.js";
 import { reportsIdChanged } from "./alerts.js";
 
@@ -54,7 +55,9 @@ export async function restoreNow() {
     snack("Restored. Your reports are back.");
     return true;
   } catch (e) {
-    snack(e.message, 6000);
+    // A passkey belongs to the address that made it.
+    const earlier = S.config?.home === location.hostname && !EARLIER.includes(location.hostname);
+    snack(earlier ? `${e.message} If you saved it before the app moved, restore it at ${EARLIER[0]}/?stay, then open that address without "?stay".` : e.message, earlier ? 12000 : 6000);
     return false;
   }
 }

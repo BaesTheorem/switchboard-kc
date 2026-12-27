@@ -6,9 +6,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "switchboard-kc",
   "main": "worker/index.js",
-  // The app's address. workers.dev stays on, for the API calls of apps that
-  // were opened there before the move.
-  "routes": [{ "pattern": "switchboard.commonlot.io", "custom_domain": true }],
+  // The app's address, then the address it had until December 2026.
+  // workers.dev stays on, for the API calls of apps that were opened there.
+  "routes": [
+    { "pattern": "switchboard.becomingstronger.io", "custom_domain": true },
+    { "pattern": "switchboard.commonlot.io", "custom_domain": true }
+  ],
   "workers_dev": true,
   "compatibility_date": "2026-10-01",
   "assets": {
@@ -34,6 +37,9 @@
     "APP_NAME": "Switchboard KC",
     // When set, pages on any other address redirect here (worker/index.js).
     "CANONICAL_HOST": "switchboard.commonlot.io",
+    // Earlier addresses that still give out the app: Home Screen apps and
+    // alerts stay there, and browser tabs move with their data (public/js/move.js).
+    "KEEP_HOSTS": "switchboard.commonlot.io",
     // open | off. The owner can change it at run time (Settings > Owner).
     "MODE": "open",
     // Reports one IP address can file a day through this server.

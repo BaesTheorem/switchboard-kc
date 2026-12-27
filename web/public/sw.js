@@ -11,13 +11,13 @@
 //   sends the update request that the app kept on this device, then shows
 //   what it did (worker/asks.js has the full sequence).
 
-const VERSION = "20261125T0253";
+const VERSION = "20261227T0444";
 const CACHE = `switchboard-${VERSION}`;
 const SHELL = [
   "/", "/manifest.webmanifest", "/css/app.css",
   "/vendor/beercss/beer.min.css", "/vendor/beercss/material-symbols-outlined.woff2",
   "/icons/icon-192.png", "/icons/apple-touch-icon.png", "/icons/favicon-64.png",
-  "/js/app.js", "/js/api.js", "/js/catalog.js", "/js/draft.js", "/js/health.js", "/js/map.js", "/js/models.js",
+  "/js/app.js", "/js/api.js", "/js/catalog.js", "/js/draft.js", "/js/health.js", "/js/map.js", "/js/models.js", "/js/move.js",
   "/js/place.js", "/js/router.js", "/js/state.js", "/js/theme.js", "/js/ui.js",
   "/js/lib/arcgis.js", "/js/lib/exif.js", "/js/lib/format.js", "/js/lib/geo.js", "/js/lib/html.js",
   "/js/lib/image.js", "/js/lib/store.js", "/js/lib/zip.js",

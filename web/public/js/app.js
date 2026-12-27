@@ -8,14 +8,16 @@ import { $ } from "./lib/html.js";
 import { DOWNTOWN, currentIfAllowed } from "./lib/geo.js";
 import { local, persist } from "./lib/store.js";
 import { reportScope } from "./models.js";
+import { hasAlerts, moveUrl, mustMove, takeOver } from "./move.js";
 import { firstScreen, route, start } from "./router.js";
 import {
   autoRequestUpdates, deviceId, flushQueue, listen, loadConfig, loadMap, loadMyReports, loadQueue, loadSavedCatalog,
   loadSavedMaps, loadSavedMine, prepareAsks, recoverDeviceId, refreshCatalog, S, visibleReports,
 } from "./state.js";
-import { launchDue } from "./install.js";   // it also listens for the install prompt from the start
+import { installed, launchDue } from "./install.js";   // it also listens for the install prompt from the start
 import { recordStart } from "./startup.js";
 import { applyAppearance } from "./theme.js";
+import { snack } from "./ui.js";
 
 // Start times for Settings > Details, in ms since the page began to load. Every script is in at this line.
 const marks = { files: performance.now() };
@@ -120,6 +122,7 @@ listen("contact", keepAsksReady);
 listen("catalog", keepAsksReady);
 
 async function boot() {
+  const came = takeOver();   // first: it writes the storage that the lines below read
   applyAppearance(local.get("appearance", "auto"));
   await recoverDeviceId();
   marks.id = performance.now();
@@ -130,6 +133,7 @@ async function boot() {
   start();
   marks.screen = performance.now();
   recordStart(marks);
+  if (came === "refused") snack("Reports from the earlier address did not come over. Open switchboard.commonlot.io/?stay to copy your reports id from Settings.", 12000);
 
   let config;
   try {
@@ -138,6 +142,10 @@ async function boot() {
     config = null;   // offline: the saved copies carry the app until the server answers
   }
   if (config?.mode === "off") return;
+  if (mustMove(config?.home, location, installed() || S.queued.length > 0 || await hasAlerts())) {
+    location.replace(moveUrl(config.home));
+    return;
+  }
 
   started = true;
   await refreshCatalog();
